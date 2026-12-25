@@ -1,128 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>守护天使抽奖 - 汪汪像素版</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        :root {
-          --pixel-bg: #fdf5e6;
-          --pixel-wood: #a66c3c;
-          --pixel-wood-dark: #5a3a2a;
-          --pixel-grass: #71aa34;
-        }
-
-        body {
-            font-family: 'DotGothic16', sans-serif;
-            image-rendering: pixelated;
-        }
-
-        .pixel-font {
-            font-family: 'Press Start 2P', cursive;
-        }
-
-        /* Pixel borders */
-        .pixel-box {
-            background: white;
-            border: 4px solid var(--pixel-wood-dark);
-            box-shadow: 4px 4px 0 0 rgba(0,0,0,0.1);
-            position: relative;
-        }
-        
-        .pixel-box::before {
-            content: '';
-            position: absolute;
-            top: -4px; left: -4px; right: -4px; bottom: -4px;
-            border: 2px solid var(--pixel-wood);
-            pointer-events: none;
-        }
-
-        .pixel-btn {
-            background: var(--pixel-wood);
-            color: white;
-            border: 4px solid var(--pixel-wood-dark);
-            padding: 8px 16px;
-            position: relative;
-            transition: transform 0.1s;
-            font-family: 'DotGothic16', sans-serif;
-        }
-
-        .pixel-btn:active {
-            transform: translate(2px, 2px);
-        }
-
-        /* Custom Pixel Scrollbar */
-        ::-webkit-scrollbar {
-            width: 16px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f2d8b1;
-            border-left: 4px solid var(--pixel-wood-dark);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--pixel-wood-dark);
-            border: 4px solid #f2d8b1;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--pixel-wood);
-        }
-
-        /* 使用 margin 以避免与 Tailwind 的 -translate-x 冲突 */
-        @keyframes pixel-shake {
-            0% { margin-left: 0px; margin-top: 0px; }
-            25% { margin-left: -2px; margin-top: 2px; }
-            50% { margin-left: 2px; margin-top: -1px; }
-            75% { margin-left: -1px; margin-top: -2px; }
-            100% { margin-left: 0px; margin-top: 0px; }
-        }
-
-        .animate-pixel-shake {
-            animation: pixel-shake 0.1s infinite;
-        }
-
-        @keyframes pixel-poop-fall {
-            0% { transform: translateY(0) scaleX(1) scaleY(1); opacity: 1; }
-            /* 显著增加下落距离到 540px，确保能触及屏幕底部的礼物堆 */
-            85% { transform: translateY(540px) scaleX(0.8) scaleY(1.2); opacity: 1; }
-            95% { transform: translateY(560px) scaleX(1.4) scaleY(0.6); opacity: 1; }
-            100% { transform: translateY(560px) scaleX(1.8) scaleY(0.4); opacity: 0; }
-        }
-
-        .animate-pixel-fall {
-            animation: pixel-poop-fall 1s cubic-bezier(0.5, 0, 0.8, 0.2) forwards;
-        }
-
-        @keyframes gift-drop {
-            0% { transform: translateY(-420px) scale(0.5); opacity: 0; }
-            20% { opacity: 1; }
-            70% { transform: translateY(0) scale(1); }
-            85% { transform: translateY(-25px) scale(1.1); }
-            100% { transform: translateY(0) scale(1); opacity: 1; }
-        }
-
-        .animate-gift-drop {
-            animation: gift-drop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-        
-        @keyframes fade-in {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .animate-fade-in {
-            animation: fade-in 0.5s ease-out forwards;
-        }
-        
-        input {
-            font-family: 'DotGothic16', sans-serif;
-        }
-    </style>
-</head>
-<body class="bg-[#78b3e8] text-[#3a2e39] overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102633">
+<title>圣诞汪汪炮 · 午夜木刻版</title>
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="paw" viewBox="0 0 48 44"><g fill="currentColor" stroke="none">
+<ellipse cx="7" cy="19" rx="5" ry="7" transform="rotate(-26 7 19)"/><ellipse cx="17.6" cy="9" rx="5.4" ry="7.7" transform="rotate(-13 18 9)"/><ellipse cx="30.6" cy="9" rx="5.4" ry="7.7" transform="rotate(13 30 9)"/><ellipse cx="41" cy="19" rx="5" ry="7" transform="rotate(26 41 19)"/><path d="M24 19 C17 19 7 31 9 37 Q11 44 20 41 Q24 39 28 41 Q38 44 39 36 C40 30 31 19 24 19"/></g></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 2.8 0 116 0q0 1.45-1.5 2.3T12 14m0 3v.1"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 5-5h4q5 0 5 5v2M16 3.5a4 4 0 010 7.3m2 3.5q4 1 4 5V21"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke-width="3"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M8 13C10 6 16 2 22 2q0 10-11 14zM11 8H6l-4 5h6m8 0v5l-5 4v-6m-4 1-4 4m1-4-2 2m5 1-2 2"/><circle cx="16.5" cy="7.5" r="1.3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M2 8h20v4H2zm2 4v9h16v-9M12 8v13m0-13Q9 0 5 4T12 8Q15 0 19 4T12 8"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg><use href="#paw"/></svg>Secret Santa <b>2026</b></div>
+<nav>
+<button class="round" id="sound" title="关闭音效" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
+<button class="round" id="rules" title="游戏规则" aria-label="游戏规则"><svg><use href="#help"/></svg></button>
+<button class="round" id="expand" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+</nav>
+</header>
+<main id="setup">
+<h1 aria-label="圣诞汪汪炮">
+<svg class="sprig" viewBox="-167 -20 334 40" aria-hidden="true">
+<defs><g id="evergreen">
+<path d="M18 0 Q63 -2 164 1Q52 1 18 2"/>
+<path d="M30 1q7-10 20-13L30 2M39 0Q55 3 60 14L39 1M54 0Q64-10 80-10L54 1M65 0q11 1 21 11L65 1M86 0q10-7 23-6L86 1M94 0q10 0 23 6L94 1"/>
+<circle cx="29" cy="7" r="3.1"/><circle cx="60" cy="-12" r="2.8"/><circle cx="81" cy="-5" r="2"/>
+</g></defs>
+<use href="#evergreen"/><use href="#evergreen" transform="scale(-1 1)"/>
+<path d="M0-20 3-5 12-11 5-2 17 0 5 2 11 12 2 5 0 20-2 5-11 12-5 2-17 0-5-2-12-11-3-5Z"/>
+</svg>
+<span>圣诞汪汪炮</span>
+</h1>
+<section class="panel">
+<div class="heading"><h2><svg><use href="#people"/></svg>参与名单</h2><span id="count">0 人</span><button id="bulk"><svg><use href="#list"/></svg>批量添加</button></div>
+<form id="add"><input id="name" placeholder="输入朋友的名字" aria-label="朋友的名字" autocomplete="off" maxlength="600"><button aria-label="添加名字"><svg><use href="#plus"/></svg></button></form>
+<div id="names"></div>
+<div id="empty"><div class="tracks"><i></i><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><i></i></div><span>至少添加 2 人，每人准备一份礼物</span></div>
+<div id="error" role="alert"></div>
+<button class="primary" id="start"><svg><use href="#gift"/></svg>开始抽奖</button>
+</section>
+</main>
+<div id="progress" hidden></div>
+<section id="turn" hidden><div id="who"></div><button id="launch" class="primary"><span id="charge"></span><svg><use href="#rocket"/></svg><span id="label">蓄力发射</span></button></section>
+<div id="streaks" hidden></div>
+<div id="haze" aria-hidden="true"></div>
+<div id="oops" hidden>礼物在<span>地球</span>啊！</div>
+<section id="result" class="panel popup" role="dialog" aria-label="抽奖结果" hidden>
+<p id="picked"></p><h2 id="owner"></h2><button id="next" class="primary"></button></section>
+<section id="done" class="panel popup" hidden><h2>礼物全部送达！</h2><p id="total"></p><button id="again" class="primary">再玩一轮</button></section>
+<button id="leave" hidden>返回名单</button>
+<dialog id="modal"><div class="panel">
+<button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<h2 id="caption"></h2><div id="content"></div><p id="warning" role="alert"></p><button id="confirm" class="primary">知道了</button>
+</div></dialog>
+<script>/*BUNDLE*/</script></body></html>
