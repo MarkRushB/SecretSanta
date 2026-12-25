@@ -1,7 +1,7 @@
 // Only interface copy lives here. Player names are always passed as plain text.
 export const copy = {
   'zh-CN': {
-    title: '圣诞汪汪炮 · 午夜木刻版',
+    title: '圣诞汪汪炮',
     brand: '圣诞礼物交换',
     heading: '圣诞汪汪炮',
     switchTo: '切换到英语',
@@ -81,7 +81,7 @@ export const copy = {
     },
   },
   en: {
-    title: 'Dora’s Gift Cannon · Midnight Woodcut Edition',
+    title: 'Dora’s Gift Cannon',
     brand: 'Secret Santa',
     heading: 'Dora’s Gift Cannon',
     switchTo: 'Switch to Chinese',
