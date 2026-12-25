@@ -14,7 +14,8 @@ export function setupMusic($, language, refreshTools) {
 
   function render() {
     const t = language()
-    button.title = t.music
+    button.title = armed && soundOn ? t.play + ' · ' + t.music : t.music
+    button.setAttribute('aria-label', button.title)
     button.classList.toggle('playing', !audio.paused && !audio.muted)
     button.classList.toggle('attention', !!issue)
     $('track').textContent = filename || (audio.src ? t.song : t.localOnly)
@@ -53,12 +54,17 @@ export function setupMusic($, language, refreshTools) {
     }
     render()
   }
-  // Start inside the trusted click/key event, never from a game timer.
+  // The note opens the menu and counts as the first gesture. Never override
+  // an explicit pause, the master mute button or the player's own controls.
   function activate(event) {
     if (!event.isTrusted || !armed || !soundOn ||
-        event.target.closest('#music, #player, #sound')) return
+        event.target.closest?.('#player, #sound')) return
     syncSound()
   }
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button === 0) activate(event)
+  }, true)
+  document.addEventListener('touchend', activate, { capture: true, passive: true })
   document.addEventListener('click', event => {
     if (!event.target.closest('#music, #player, #language, #sound')) open(false)
     activate(event)
@@ -69,7 +75,7 @@ export function setupMusic($, language, refreshTools) {
       button.focus()
     }
     if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey &&
-        ['Enter', ' '].includes(event.key)) activate(event)
+        (event.key.length === 1 || event.key === 'Enter')) activate(event)
   }, true)
   button.onclick = () => open(menu.hidden)
   $('play').onclick = () => {

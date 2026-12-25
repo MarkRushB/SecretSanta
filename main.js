@@ -8,12 +8,6 @@ const $ = (id) => document.getElementById(id)
 const icon = (id) => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'
 let animate = () => {},
   noGL = false
-try {
-  animate = game($('stage'))
-} catch (e) {
-  console.warn(e)
-  noGL = true
-}
 let names = [],
   order = [],
   turn = 0,
@@ -111,6 +105,12 @@ function tool(id, svg, title) {
   $(id).setAttribute('aria-label', title)
 }
 const music = setupMusic($, () => text, labelTools)
+try {
+  animate = game($('stage'))
+} catch (e) {
+  console.warn(e)
+  noGL = true
+}
 function labelTools() {
   music.render()
   tool('sound', soundOn ? 'volume' : 'mute', soundOn ? text.mute : text.unmute)
