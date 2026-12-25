@@ -6,10 +6,12 @@
 <title data-copy="title">圣诞汪汪炮 · 午夜木刻版</title>
 <style>/*STYLE*/</style></head>
 <body>
+<audio id="bgm" preload="metadata" loop playsinline></audio>
 <canvas id="stage" aria-hidden="true"></canvas>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="paw" viewBox="0 0 48 44"><g fill="currentColor" stroke="none">
 <ellipse cx="7" cy="19" rx="5" ry="7" transform="rotate(-26 7 19)"/><ellipse cx="17.6" cy="9" rx="5.4" ry="7.7" transform="rotate(-13 18 9)"/><ellipse cx="30.6" cy="9" rx="5.4" ry="7.7" transform="rotate(13 30 9)"/><ellipse cx="41" cy="19" rx="5" ry="7" transform="rotate(26 41 19)"/><path d="M24 19 C17 19 7 31 9 37 Q11 44 20 41 Q24 39 28 41 Q38 44 39 36 C40 30 31 19 24 19"/></g></symbol>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 9l12-3"/><g fill="currentColor"><ellipse cx="5.25" cy="18" rx="2.75" ry="2.2"/><ellipse cx="17.25" cy="15.5" rx="2.75" ry="2.2"/></g></symbol>
 <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 2.8 0 116 0q0 1.45-1.5 2.3T12 14m0 3v.1"/></symbol>
@@ -26,6 +28,18 @@
 <header>
 <div class="brand"><svg><use href="#paw"/></svg><span data-copy="brand">圣诞礼物交换</span> <b>2026</b></div>
 <nav>
+<button class="round" id="music" aria-controls="player" aria-expanded="false" data-label="music"><svg aria-hidden="true"><use href="#notes"/></svg></button>
+<section hidden id="player" data-label="music">
+  <strong data-copy="music"></strong>
+  <div id="track" dir="auto"></div>
+  <div id="musicStatus" role="status"></div>
+  <label id="level"><span data-copy="volume"></span><input id="gain" type="range" min="1" max="100" value="25"></label>
+  <div class="musicActions">
+    <button id="play"></button>
+    <button id="pick" data-copy="pick"></button>
+    <input id="song" type="file" accept="audio/mpeg,.mp3" hidden>
+  </div>
+</section>
 <button class="round" id="sound" title="关闭音效" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
 <button class="round" id="rules" title="游戏规则" aria-label="游戏规则"><svg><use href="#help"/></svg></button>
 <button class="round" id="expand" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>

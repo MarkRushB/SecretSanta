@@ -12,6 +12,12 @@
 
 The game opens in Chinese by default. Select **EN** in the top right to play in English. Add at least two players, each with one labeled gift. Start the draw and take turns on the same device. Tap **Charge & launch** to find out whose gift you get, then select **Next player** before handing over the device. Switching languages keeps the names, turn and assignments intact.
 
+## 背景音乐 / Music
+
+首次点击游戏页面后循环播放花儿乐队的《平安夜》。右上角音符可暂停或继续，扬声器控制音乐和游戏音效。也可以临时选择本机 MP3，文件不会上传，刷新后恢复默认曲目。
+
+Tap the game to start “Ping An Ye” by The Flowers on repeat. Use the music note to pause or resume, and the speaker to mute all sound. A local MP3 stays on your device and replaces the default song until you reload.
+
 ## 聚会怎么玩
 
 用新版 Chrome 或 Edge 打开上方链接。要离线玩，可以先按下方的开发步骤构建，再双击 `dist/index.html`。游戏资源和 Three.js 都在 HTML 里，可离线运行。显示动画需要 WebGL 2。音效、玩法和全屏按钮在右上角。
@@ -56,5 +62,6 @@ npm run build
 - `portrait.js` 与 `dora-uv.webp` 定义立体头部、眼睑、耳朵与照片纹理。
 - `shapes.js`、`coat.js`、`cast.js` 和 `world.js` 生成 Three.js 模型与雪景。
 - `fx.js` 使用 Web Audio 合成短音效。
+- `music.js` 管理背景音乐。`build.mjs` 校验 `ping-an-ye.mp3` 的 SHA-256，并把原文件内嵌到离线 HTML。歌曲版权归相应权利人所有。
 
 Three.js 采用 MIT 许可，许可全文位于 `THREE-LICENSE.txt` 和打包 HTML 中。

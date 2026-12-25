@@ -1217,3 +1217,55 @@ html:lang(en) #who {
     display: none;
   }
 }
+
+/* Music controls share the existing brass and ink header. */
+#music.playing, #music[aria-expanded="true"] {
+  background: #933a29;
+  border-color: #f1c77c;
+}
+#music.attention { box-shadow: 0 0 0 2px #ffbf70; }
+#player {
+  position: absolute;
+  top: calc(100% - var(--nav-top) + 10px);
+  right: var(--nav-side);
+  width: min(320px, 92vw);
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 18px;
+  color: #ffe9bf;
+  background: #112e39;
+  border: 1px solid #dbb576;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px #07141fb3, inset 0 0 0 4px #112e39, inset 0 0 0 5px #ebca8940;
+  white-space: normal;
+  font: 14px/1.45 var(--serif);
+}
+#player strong {font-size: 18px; letter-spacing:.03em}
+#track {margin-top: 5px; overflow-wrap:anywhere}
+#musicStatus {color: #ffb399}
+#level, .musicActions {display:flex; align-items:center; gap:10px; margin-top:14px}
+#gain {min-width:0; flex:1; margin:0; accent-color: #f4bf73; cursor:pointer}
+#player button {
+  flex:1;
+  min-height:40px;
+  padding:5px;
+  border:1px solid #ebca89a3;
+  border-radius:8px;
+}
+#play {color:#132c37; background:#f1c77c}
+#player #pick {flex:1.35}
+@media (max-width: 470px) {
+  .brand b {display:none}
+  nav {gap:4px}
+  .brand {font-size:14px}
+}
+@media (max-width: 355px) {
+  .brand svg {display:none}
+  .brand {font-size:13px}
+}
+@media (max-width: 540px) and (min-aspect-ratio: 97/100) {
+  .round {width:33px; height:33px; font-size:16px}
+  nav {gap:4px}
+  .brand {font-size:13px}
+  .brand b {display:none}
+}

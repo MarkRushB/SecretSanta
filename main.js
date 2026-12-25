@@ -1,3 +1,4 @@
+import { setupMusic } from './music.js'
 import { timeline } from './orbit.js'
 import { game } from './game.js'
 import { fx, toggle, soundOn } from './fx.js'
@@ -109,7 +110,9 @@ function tool(id, svg, title) {
   $(id).title = title
   $(id).setAttribute('aria-label', title)
 }
+const music = setupMusic($, () => text, labelTools)
 function labelTools() {
+  music.render()
   tool('sound', soundOn ? 'volume' : 'mute', soundOn ? text.mute : text.unmute)
   tool('rules', 'help', text.rules)
   const full = !!document.fullscreenElement
@@ -305,6 +308,7 @@ $('leave').onclick = () =>
   })
 $('sound').onclick = () => {
   toggle()
+  music.syncSound()
   labelTools()
 }
 $('expand').hidden = !document.fullscreenEnabled
