@@ -32,7 +32,7 @@ export function setupMusic($, language, refreshTools) {
     wanted = armed = false
     render()
   }
-  function syncSound() {
+  function syncSound(autoplay = false) {
     const id = ++request
     audio.muted = !soundOn
     if (!wanted || !soundOn || !audio.src || audio.error) {
@@ -41,7 +41,14 @@ export function setupMusic($, language, refreshTools) {
       armed = false
       issue = null
       audio.play().catch(() => {
-        if (request === id) failed(audio.error ? 'badTrack' : 'blocked')
+        if (request !== id) return
+        // A fresh browser may require a user gesture for audible playback.
+        if (autoplay && !audio.error) {
+          armed = true
+          render()
+          return
+        }
+        failed(audio.error ? 'badTrack' : 'blocked')
       })
     }
     render()
@@ -72,7 +79,10 @@ export function setupMusic($, language, refreshTools) {
     syncSound()
     refreshTools()
   }
-  gain.oninput = () => { audio.volume = gain.valueAsNumber / 100 }
+  gain.oninput = () => {
+    audio.volume = gain.valueAsNumber / 100
+    $('percent').textContent = gain.value + '%'
+  }
   gain.oninput()
   $('pick').onclick = () => input.click()
   input.onchange = () => {
@@ -95,5 +105,6 @@ export function setupMusic($, language, refreshTools) {
   }
   audio.onerror = () => { if (audio.error) failed('badTrack') }
   audio.onplay = audio.onpause = audio.onplaying = render
+  if (audio.src) syncSound(true)
   return { render, syncSound }
 }

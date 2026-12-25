@@ -14,9 +14,9 @@ The game opens in Chinese by default. Select **EN** in the top right to play in 
 
 ## 背景音乐 / Music
 
-首次点击游戏页面后循环播放花儿乐队的《平安夜》。右上角音符可暂停或继续，扬声器控制音乐和游戏音效。也可以临时选择本机 MP3，文件不会上传，刷新后恢复默认曲目。
+打开页面时自动尝试以 70% 音量循环播放花儿乐队的《平安夜》。若浏览器限制自动播放，首次点击游戏页面后会重试。右上角音符可暂停或继续，扬声器控制音乐和游戏音效。也可以临时选择本机 MP3，文件不会上传，刷新后恢复默认曲目。
 
-Tap the game to start “Ping An Ye” by The Flowers on repeat. Use the music note to pause or resume, and the speaker to mute all sound. A local MP3 stays on your device and replaces the default song until you reload.
+“Ping An Ye” by The Flowers starts on repeat at 70% volume. If your browser blocks autoplay, tap the game to start the music. Use the music note to pause or resume, and the speaker to mute all sound. A local MP3 stays on your device and replaces the default song until you reload.
 
 ## 聚会怎么玩
 
