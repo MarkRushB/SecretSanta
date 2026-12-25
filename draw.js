@@ -19,17 +19,25 @@ export function assign(count) {
   } while (order.some((giver, player) => giver === player))
   return order
 }
+// Keep validation independent of the selected language, even for active errors.
+export class NameError extends Error {
+  constructor(code, value) {
+    super(code)
+    this.code = code
+    this.value = value
+  }
+}
 export function addNames(list, input) {
   const entries = input
     .split(/[,，、;；\n\r\t]+/)
     .map((x) => x.trim().replace(/\s+/g, ' '))
     .filter(Boolean)
-  if (!entries.length) throw Error('请输入名字')
+  if (!entries.length) throw new NameError('empty')
   const taken = new Set(list.map((n) => n.normalize('NFKC').toLowerCase()))
   for (const name of entries) {
-    if ([...name].length > 16) throw Error('每个名字最多 16 个字')
+    if ([...name].length > 16) throw new NameError('tooLong')
     const key = name.normalize('NFKC').toLowerCase()
-    if (taken.has(key)) throw Error('“' + name + '” 重名了，请换个昵称')
+    if (taken.has(key)) throw new NameError('duplicate', name)
     taken.add(key)
   }
   return list.concat(entries)

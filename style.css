@@ -1071,3 +1071,149 @@ dialog::backdrop {
     font-size: 15px;
   }
 }
+
+/* Common position in the header and the modal's top layer. */
+:root {
+  --nav-top: clamp(19px, 3.8vh, 44px);
+  --nav-side: clamp(22px, 3.52vw, 80px);
+}
+header {
+  padding: var(--nav-top) var(--nav-side);
+}
+.brand,
+nav {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+:lang(zh-CN).brand {
+  font-family: var(--serif);
+  letter-spacing: 0.045em;
+}
+#language {
+  font:
+    bold 15px/1 Georgia,
+    'Microsoft YaHei',
+    serif;
+  color: #ffdb97;
+  letter-spacing: 0.035em;
+}
+#modal > #language {
+  position: fixed;
+  right: var(--nav-side);
+  top: var(--nav-top);
+  background: var(--blue);
+}
+#caption {
+  padding-right: 1.5em;
+}
+#modal .panel {
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+}
+#error,
+#warning {
+  overflow-wrap: anywhere;
+}
+html:lang(en) {
+  --serif: Georgia, 'Times New Roman', serif;
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+}
+html:lang(en) h1 {
+  font-size: 9.7cqw;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-indent: 0;
+  -webkit-text-stroke: 0.01em;
+  text-shadow:
+    0.045em 0.056em 0 #962918,
+    0.075em 0.094em 0 #091f29;
+}
+html:lang(en) h2,
+html:lang(en) .primary,
+html:lang(en) #progress,
+html:lang(en) #empty {
+  letter-spacing: 0.012em;
+  -webkit-text-stroke: 0;
+}
+html:lang(en) #empty {
+  text-align: center;
+}
+html:lang(en) #oops {
+  font-size: clamp(18px, min(2.55vw, 4.7vh), 54px);
+  letter-spacing: 0;
+}
+html:lang(en) #launch {
+  font-size: min(5.05vw, 1.15em, 20px);
+  white-space: nowrap;
+  min-height: 2.95em;
+}
+html:lang(en) #owner {
+  text-wrap: balance;
+  font-size: min(5.7vw, 1.58em);
+}
+html:lang(en) #who {
+  -webkit-text-stroke: 0;
+}
+@media (min-aspect-ratio: 97/100) and (max-height: 640px) {
+  :root {
+    --nav-top: 11px;
+    --nav-side: 3vw;
+  }
+}
+@media (max-aspect-ratio: 97/100) {
+  :root {
+    --nav-top: 16px;
+    --nav-side: 4vw;
+  }
+  .brand {
+    font-size: clamp(14px, 3.85vw, 19px);
+  }
+  .brand b {
+    letter-spacing: 0.05em;
+    padding-left: 0.48em;
+    margin-left: 0.48em;
+  }
+  nav {
+    gap: 5px;
+  }
+  #language {
+    font-size: 13px;
+  }
+  html:lang(en) h1 {
+    font-size: 9.35cqw;
+    text-shadow: 0.045em 0.05em 0 #f4d695;
+  }
+  html:lang(en) #oops {
+    left: 57%;
+    font-size: clamp(16px, min(5vw, 3.5vh), 34px);
+  }
+}
+@media (max-width: 380px) {
+  .brand b {
+    display: none;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  nav {
+    gap: 4px;
+  }
+  .round {
+    width: 33px;
+    height: 33px;
+  }
+}
+@media (max-width: 335px) {
+  .brand svg {
+    display: none;
+  }
+}
+@media (max-height: 459px) and (min-aspect-ratio: 97/100) {
+  html:lang(en) #launch {
+    font-size: 13px;
+    width: 100%;
+  }
+  .brand b {
+    display: none;
+  }
+}

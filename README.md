@@ -6,6 +6,12 @@
 
 小狗的斑纹、垂耳、毛发和蝴蝶结都由 Three.js 绘制。等待时小狗会眨眼和歪头，蓄力时把飞行墨镜戴好，落地后抬起墨镜。脸部参考 Dora 抬头的近照，卷耳参考戴耳花时的照片，吐舌笑脸参考她在紫藤花下的神情。浅粉波点耳花、额头的心形装饰和小衣服是立体模型。后脑和尾巴由程序建模。模型使用根据照片生成的局部纹理，包含可辨认的脸部、耳朵和腿部白毛。网页可离线加载这些材质，不需要原始照片。
 
+## 中文与 English
+
+首次打开默认为中文。点右上角的 **EN** 或 **中文** 即可切换，弹窗和飞行期间也可以切换。浏览器允许本地存储时会记住语言偏好。切换语言不会翻译玩家姓名、重新分配礼物或重置进度。
+
+The game opens in Chinese by default. Select **EN** in the top right to play in English. Add at least two players, each with one labeled gift. Start the draw and take turns on the same device. Tap **Charge & launch** to find out whose gift you get, then select **Next player** before handing over the device. Switching languages keeps the names, turn and assignments intact.
+
 ## 聚会怎么玩
 
 用新版 Chrome 或 Edge 打开上方链接。要离线玩，可以先按下方的开发步骤构建，再双击 `dist/index.html`。游戏资源和 Three.js 都在 HTML 里，可离线运行。显示动画需要 WebGL 2。音效、玩法和全屏按钮在右上角。
@@ -37,6 +43,7 @@ npm run build
 构建会重写 `dist/index.html`。推送到 `2026` 分支时，GitHub Actions 会运行测试、构建页面并将 `dist/` 发布到 GitHub Pages。仓库的 `main` 分支仍保留上一版及其发布流程，两条分支共用同一个站点。
 
 - `index.html` 和 `style.css` 定义界面、标题装饰和响应式布局。
+- `i18n.js` 集中管理中文和英文界面、提示及错误消息。
 - `main.js` 控制名单、抽奖流程和会话恢复。
 - `draw.js` 对礼物序号做 Fisher–Yates 洗牌，若出现自己抽到自己，就整轮重新洗牌。随机数取自浏览器的 crypto.getRandomValues。
 - `draw.test.js` 检查 2 到 100 人的随机分配和输入校验。

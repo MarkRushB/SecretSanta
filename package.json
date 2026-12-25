@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test draw.test.js"
+    "test": "node --test draw.test.js i18n.test.js"
   },
   "dependencies": {
     "three": "0.180.0"

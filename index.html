@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102633">
-<title>圣诞汪汪炮 · 午夜木刻版</title>
+<title data-copy="title">圣诞汪汪炮 · 午夜木刻版</title>
 <style>/*STYLE*/</style></head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -24,15 +24,16 @@
 <symbol id="gift" viewBox="0 0 24 24"><path d="M2 8h20v4H2zm2 4v9h16v-9M12 8v13m0-13Q9 0 5 4T12 8Q15 0 19 4T12 8"/></symbol>
 </defs></svg>
 <header>
-<div class="brand"><svg><use href="#paw"/></svg>Secret Santa <b>2026</b></div>
+<div class="brand"><svg><use href="#paw"/></svg><span data-copy="brand">圣诞礼物交换</span> <b>2026</b></div>
 <nav>
 <button class="round" id="sound" title="关闭音效" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
 <button class="round" id="rules" title="游戏规则" aria-label="游戏规则"><svg><use href="#help"/></svg></button>
 <button class="round" id="expand" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+<button type="button" class="round" id="language" aria-label="切换到英语" title="切换到英语">EN</button>
 </nav>
 </header>
 <main id="setup">
-<h1 aria-label="圣诞汪汪炮">
+<h1>
 <svg class="sprig" viewBox="-167 -20 334 40" aria-hidden="true">
 <defs><g id="evergreen">
 <path d="M18 0 Q63 -2 164 1Q52 1 18 2"/>
@@ -42,15 +43,15 @@
 <use href="#evergreen"/><use href="#evergreen" transform="scale(-1 1)"/>
 <path d="M0-20 3-5 12-11 5-2 17 0 5 2 11 12 2 5 0 20-2 5-11 12-5 2-17 0-5-2-12-11-3-5Z"/>
 </svg>
-<span>圣诞汪汪炮</span>
+<span data-copy="heading">圣诞汪汪炮</span>
 </h1>
 <section class="panel">
-<div class="heading"><h2><svg><use href="#people"/></svg>参与名单</h2><span id="count">0 人</span><button id="bulk"><svg><use href="#list"/></svg>批量添加</button></div>
-<form id="add"><input id="name" placeholder="输入朋友的名字" aria-label="朋友的名字" autocomplete="off" maxlength="600"><button aria-label="添加名字"><svg><use href="#plus"/></svg></button></form>
+<div class="heading"><h2><svg><use href="#people"/></svg><span data-copy="list">参与名单</span></h2><span id="count">0 人</span><button id="bulk"><svg><use href="#list"/></svg><span data-copy="bulk">批量添加</span></button></div>
+<form id="add"><input id="name" data-label="name" placeholder="输入朋友的名字" aria-label="朋友的名字" autocomplete="off" maxlength="600"><button data-label="add" aria-label="添加名字"><svg><use href="#plus"/></svg></button></form>
 <div id="names"></div>
-<div id="empty"><div class="tracks"><i></i><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><i></i></div><span>至少添加 2 人，每人准备一份礼物</span></div>
+<div id="empty"><div class="tracks"><i></i><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><i></i></div><span data-copy="hint">至少添加 2 人，每人准备一份礼物</span></div>
 <div id="error" role="alert"></div>
-<button class="primary" id="start"><svg><use href="#gift"/></svg>开始抽奖</button>
+<button class="primary" id="start"><svg><use href="#gift"/></svg><span data-copy="start">开始抽奖</span></button>
 </section>
 </main>
 <div id="progress" hidden></div>
@@ -58,12 +59,13 @@
 <div id="streaks" hidden></div>
 <div id="haze" aria-hidden="true"></div>
 <div id="oops" hidden>礼物在<span>地球</span>啊！</div>
-<section id="result" class="panel popup" role="dialog" aria-label="抽奖结果" hidden>
+<section id="result" data-label="result" class="panel popup" role="dialog" aria-label="抽奖结果" hidden>
 <p id="picked"></p><h2 id="owner"></h2><button id="next" class="primary"></button></section>
-<section id="done" class="panel popup" hidden><h2>礼物全部送达！</h2><p id="total"></p><button id="again" class="primary">再玩一轮</button></section>
-<button id="leave" hidden>返回名单</button>
-<dialog id="modal"><div class="panel">
-<button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
-<h2 id="caption"></h2><div id="content"></div><p id="warning" role="alert"></p><button id="confirm" class="primary">知道了</button>
+<section id="done" class="panel popup" hidden><h2><span data-copy="done">礼物全部送达！</span></h2><p id="total"></p><button id="again" class="primary"><span data-copy="again">再玩一轮</span></button></section>
+<button id="leave" hidden><span data-copy="leave">返回名单</span></button>
+<dialog id="modal" aria-labelledby="caption"><div class="panel">
+<button id="close" data-label="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<h2 id="caption"></h2>
+<div id="content"><div id="instructions"></div><textarea hidden id="batch" data-label="batch" aria-label="批量输入名字"></textarea></div><p id="warning" role="alert"></p><button id="confirm" class="primary">知道了</button>
 </div></dialog>
 <script>/*BUNDLE*/</script></body></html>

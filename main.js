@@ -1,7 +1,8 @@
 import { timeline } from './orbit.js'
 import { game } from './game.js'
-import { fx, toggle } from './fx.js'
-import { assign, addNames } from './draw.js'
+import { fx, toggle, soundOn } from './fx.js'
+import { copy } from './i18n.js'
+import { assign, addNames, NameError } from './draw.js'
 const $ = (id) => document.getElementById(id)
 const icon = (id) => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'
 let animate = () => {},
@@ -51,14 +52,104 @@ function restore() {
     }
   } catch {}
 }
+
+// Keep preferences outside the tab's draw data. A language switch only paints
+// labels and never enters a game state, restarts a timer or generates a draw.
+const languageKey = 'santa2026.language'
+let locale = 'zh-CN'
+try {
+  if (localStorage.getItem(languageKey) === 'en') locale = 'en'
+} catch {}
+let text = copy[locale]
+let dialogType
+const errors = { error: null, warning: null }
+
+function showError(id, issue = null) {
+  errors[id] = issue
+  $(id).textContent = issue ? text.errors[issue.code](issue.value) : ''
+}
+
+function labelList() {
+  $('count').textContent = text.count(names.length)
+  Array.from($('names').children).forEach((button, i) => {
+    button.setAttribute('aria-label', text.remove(names[i]))
+  })
+}
+
+function labelRound() {
+  $('progress').textContent = $('progress').hidden
+    ? ''
+    : text.progress(turn + 1, names.length)
+  $('who').textContent = $('turn').hidden ? '' : text.who(names[turn])
+  $('label').textContent = state === 'charge' ? text.charging : text.launch
+  $('picked').textContent = state === 'result' ? text.picked(names[turn]) : ''
+  $('owner').textContent =
+    state === 'result' ? text.owner(names[order[turn]]) : ''
+  $('next').innerHTML =
+    (turn === names.length - 1 ? text.finish : text.next) + icon('arrow')
+  $('total').textContent = state === 'done' ? text.total(names.length) : ''
+}
+
+function labelDialog() {
+  if (!dialogType) return
+  const [title, confirm, ...paragraphs] = text.dialogs[dialogType]
+  $('caption').textContent = title
+  $('confirm').textContent = confirm
+  $('instructions').replaceChildren(
+    ...paragraphs.map((line) => {
+      const p = document.createElement('p')
+      p.textContent = line
+      return p
+    }),
+  )
+}
+
+function tool(id, svg, title) {
+  if (svg) $(id).innerHTML = icon(svg)
+  $(id).title = title
+  $(id).setAttribute('aria-label', title)
+}
+function labelTools() {
+  tool('sound', soundOn ? 'volume' : 'mute', soundOn ? text.mute : text.unmute)
+  tool('rules', 'help', text.rules)
+  const full = !!document.fullscreenElement
+  tool('expand', full ? 'exit' : 'full', full ? text.exitFull : text.enterFull)
+  tool('language', null, text.switchTo)
+  $('language').textContent = text.language
+}
+
+function translate() {
+  text = copy[locale]
+  document.documentElement.lang = locale
+  for (const el of document.querySelectorAll('[data-copy]'))
+    el.textContent = text[el.dataset.copy]
+  for (const el of document.querySelectorAll('[data-label]'))
+    el.setAttribute('aria-label', text[el.dataset.label])
+  $('name').placeholder = text.placeholder
+  $('batch').placeholder = text.example
+  const earth = document.createElement('span')
+  earth.textContent = text.oops[1]
+  $('oops').replaceChildren(text.oops[0], earth, text.oops[2])
+  labelTools()
+  labelList()
+  labelRound()
+  labelDialog()
+  for (const key of Object.keys(errors)) showError(key, errors[key])
+}
+$('language').onclick = () => {
+  locale = locale === 'zh-CN' ? 'en' : 'zh-CN'
+  try {
+    localStorage.setItem(languageKey, locale)
+  } catch {}
+  translate()
+}
+
 function list() {
   $('names').replaceChildren()
   $('empty').hidden = !!names.length
-  $('count').textContent = names.length + ' 人'
-  $('error').textContent = ''
+  showError('error')
   for (const [i, name] of names.entries()) {
     const btn = document.createElement('button')
-    btn.setAttribute('aria-label', '移除 ' + name)
     btn.innerHTML = icon('cross')
     btn.prepend(document.createTextNode(name))
     btn.onclick = () => {
@@ -69,12 +160,14 @@ function list() {
     }
     $('names').append(btn)
   }
+  labelList()
 }
 function add(text, target = 'error') {
   try {
     names = addNames(names, text)
   } catch (e) {
-    $(target).textContent = e.message
+    if (!(e instanceof NameError)) throw e
+    showError(target, e)
     return false
   }
   list()
@@ -91,7 +184,7 @@ $('add').onsubmit = (e) => {
   }
 }
 $('name').oninput = () => {
-  $('error').textContent = ''
+  showError('error')
 }
 function screen(mode) {
   state = mode
@@ -104,32 +197,17 @@ function screen(mode) {
   $('progress').hidden = ['setup', 'done', 'flight', 'result'].includes(mode)
   $('result').hidden = mode !== 'result'
   $('done').hidden = mode !== 'done'
-  $('picked').textContent = ''
-  $('owner').textContent = ''
-  if (!$('progress').hidden)
-    $('progress').textContent =
-      '第 ' + (turn + 1) + ' / ' + names.length + ' 位'
+  labelRound()
   if (mode === 'setup') list()
   if (mode === 'ready') {
-    $('label').textContent = '蓄力发射'
     $('charge').style.transition = 'none'
     $('charge').style.width = '0%'
-    $('who').textContent = '轮到 ' + names[turn] + ' 啦！'
     fx('load')
   }
   if (mode === 'charge') {
     $('charge').style.transition = 'width 1.22s linear'
     $('charge').style.width = '100%'
-    $('label').textContent = '蓄力中…'
   }
-  if (mode === 'result') {
-    $('picked').textContent = names[turn] + ' 抽到了'
-    $('owner').textContent = names[order[turn]] + ' 的礼物'
-    $('next').innerHTML =
-      (turn === names.length - 1 ? '完成抽奖' : '下一位') + icon('arrow')
-  }
-  if (mode === 'done')
-    $('total').textContent = names.length + ' 份礼物，圣诞快乐！'
   persist()
 }
 $('start').onclick = () => {
@@ -138,8 +216,7 @@ $('start').onclick = () => {
     $('name').value = ''
   }
   if (names.length < 2) {
-    $('error').textContent =
-      '名单里还差 ' + (2 - names.length) + ' 人，先添加朋友吧！'
+    showError('error', { code: 'missing', value: 2 - names.length })
     $('name').focus()
     return
   }
@@ -191,71 +268,56 @@ function reset() {
   screen('setup')
 }
 $('again').onclick = reset
-function modal(title, body, yes = '知道了', ok = () => true) {
-  $('caption').textContent = title
-  $('content').innerHTML = body
-  $('warning').textContent = ''
-  $('confirm').textContent = yes
+
+// A modal dialog makes the rest of the page inert. Move the same language
+// control into its top layer, retaining the textarea and validation state.
+const toolbar = $('language').parentNode
+function modal(type, ok = () => true) {
+  dialogType = type
+  labelDialog()
+  $('batch').hidden = type !== 'bulk'
+  $('batch').value = ''
+  showError('warning')
   $('confirm').onclick = () => {
     if (ok()) $('modal').close()
   }
+  $('modal').append($('language'))
   $('modal').showModal()
+  $('content').scrollTop = 0
+  if (type === 'bulk') $('batch').focus()
 }
+$('modal').onclose = () => {
+  if ($('modal').open) return
+  dialogType = null
+  toolbar.append($('language'))
+}
+$('batch').oninput = () => showError('warning')
 $('close').onclick = () => $('modal').close()
 $('modal').onclick = (e) => {
   if (e.target === $('modal')) $('modal').close()
 }
-$('bulk').onclick = () => {
-  modal(
-    '批量添加',
-    '每行一个名字，也可以用逗号或顿号分隔。<textarea id="batch" aria-label="批量输入名字" placeholder="小明，小红，豆豆"></textarea>',
-    '加入名单',
-    () => add($('batch').value, 'warning'),
-  )
-  $('batch').focus()
-}
-$('rules').onclick = () =>
-  modal(
-    '怎么玩？',
-    '<p>① 每人准备一份礼物，写上自己的名字。把所有人的名字加入名单，至少 2 人，重名请用不同昵称。</p><p>② 按名单顺序轮流抽奖。轮到你时，点一下「蓄力发射」，小狗会帮你找回礼物。</p><p>③ 记住你抽到的是谁的礼物，点「下一位」再传给朋友。每份礼物只会被抽到一次，没人会抽中自己。</p><p>本轮进度保存在当前标签页，返回名单会结束本轮。</p>',
-  )
+$('bulk').onclick = () => modal('bulk', () => add($('batch').value, 'warning'))
+$('rules').onclick = () => modal('rules')
 $('leave').onclick = () =>
-  modal(
-    '结束本轮？',
-    '这会清除本轮抽奖结果，保留参与名单。重新开始时会重新随机分配礼物。',
-    '结束并返回',
-    () => {
-      reset()
-      return true
-    },
-  )
-function tool(id, svg, title) {
-  $(id).innerHTML = icon(svg)
-  $(id).title = title
-  $(id).setAttribute('aria-label', title)
-}
-$('sound').onclick = () =>
+  modal('leave', () => {
+    reset()
+    return true
+  })
+$('sound').onclick = () => {
   toggle()
-    ? tool('sound', 'volume', '关闭音效')
-    : tool('sound', 'mute', '开启音效')
+  labelTools()
+}
 $('expand').hidden = !document.fullscreenEnabled
 $('expand').onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
     else await document.documentElement.requestFullscreen()
   } catch {
-    modal('无法全屏', '当前浏览器限制了全屏显示，你可以继续在当前窗口抽奖。')
+    modal('fullscreen')
   }
 }
-document.onfullscreenchange = () =>
-  document.fullscreenElement
-    ? tool('expand', 'exit', '退出全屏')
-    : tool('expand', 'full', '全屏')
+document.onfullscreenchange = labelTools
 restore()
 screen(state)
-if (noGL)
-  modal(
-    '当前设备无法显示 3D 动画',
-    '请在支持 WebGL 2 的浏览器中打开，并启用硬件加速。也可以继续使用简版抽奖。',
-    '继续抽奖',
-  )
+translate()
+if (noGL) modal('noGL')
